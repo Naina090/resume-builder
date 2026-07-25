@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professional Multi-Format Resume Builder</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body class="bg-slate-900 min-h-screen p-3 md:p-6 font-sans text-slate-100">
+
+  <header class="max-w-7xl mx-auto mb-5 flex flex-col md:flex-row justify-between items-start md:items-center bg-slate-800 p-4 rounded-xl border border-slate-700 shadow-xl gap-4 print:hidden">
+    <div class="flex items-center gap-3">
+      <div class="p-2.5 bg-blue-600/20 text-blue-400 border border-blue-500/30 rounded-xl font-bold text-lg">📄</div>
+      <div>
+        <h1 class="text-lg font-bold text-white tracking-wide">Interactive Professional Resume Studio</h1>
+        <p class="text-xs text-slate-400">Structured dynamic fields, auto-saving, JSON backup, and customizable page geometry.</p>
+      </div>
+    </div>
+    
+    <div class="flex flex-wrap items-center gap-2 w-full md:w-auto justify-end">
+      <button onclick="exportJSON()" class="bg-slate-700 hover:bg-slate-600 text-slate-200 font-medium text-xs px-3 py-2 rounded-lg border border-slate-600 transition">
+        💾 Export JSON
+      </button>
+      <label class="bg-slate-700 hover:bg-slate-600 text-slate-200 font-medium text-xs px-3 py-2 rounded-lg border border-slate-600 cursor-pointer transition">
+        📂 Import JSON
+        <input type="file" id="jsonInput" accept=".json" class="hidden" onchange="importJSON(event)">
+      </label>
+      <button onclick="downloadPDF()" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs px-4 py-2 rounded-lg shadow-lg shadow-blue-600/20 border border-blue-400/30 transition flex items-center gap-1.5">
+        <span>📥 Download PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <div class="lg:col-span-5 bg-slate-800 rounded-xl border border-slate-700 p-5 h-[860px] overflow-y-auto print:hidden space-y-5 text-xs text-slate-300">
+      
+      <div class="bg-slate-900/80 p-3.5 rounded-lg border border-slate-700/80">
+        <div class="flex justify-between items-center mb-1.5">
+          <span class="font-bold text-slate-200 uppercase tracking-wider text-[10px]">ATS Completeness Score</span>
+          <span id="scoreText" class="font-bold text-blue-400 text-xs">0%</span>
+        </div>
+        <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden border border-slate-700">
+          <div id="scoreBar" class="bg-blue-500 h-full w-[0%] transition-all duration-300"></div>
+        </div>
+        <p id="scoreTip" class="text-[10px] text-slate-400 mt-2 italic">Fill contact info and summary to raise your ATS compliance score.</p>
+      </div>
+
+      <div>
+        <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">1. Select Sample Profile Preset</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="loadPreset('cseStudent')" class="p-2 text-[11px] bg-slate-700/60 hover:bg-slate-700 border border-slate-600 rounded-lg text-left text-slate-200 font-medium transition flex flex-col gap-0.5">
+            <span class="font-bold text-emerald-400">🎓 CSE Fresher</span>
+            <span class="text-[9px] text-slate-400">Projects & Core CS Fundamentals</span>
+          </button>
+          <button onclick="loadPreset('fullStack')" class="p-2 text-[11px] bg-slate-700/60 hover:bg-slate-700 border border-slate-600 rounded-lg text-left text-slate-200 font-medium transition flex flex-col gap-0.5">
+            <span class="font-bold text-blue-400">💻 Full-Stack Engineer</span>
+            <span class="text-[9px] text-slate-400">3+ Yrs Exp, React & Node.js</span>
+          </button>
+          <button onclick="loadPreset('frontend')" class="p-2 text-[11px] bg-slate-700/60 hover:bg-slate-700 border border-slate-600 rounded-lg text-left text-slate-200 font-medium transition flex flex-col gap-0.5">
+            <span class="font-bold text-purple-400">🎨 Frontend Dev</span>
+            <span class="text-[9px] text-slate-400">UI/UX, Performance & React</span>
+          </button>
+          <button onclick="loadPreset('backend')" class="p-2 text-[11px] bg-slate-700/60 hover:bg-slate-700 border border-slate-600 rounded-lg text-left text-slate-200 font-medium transition flex flex-col gap-0.5">
+            <span class="font-bold text-amber-400">⚙️ Backend & Data</span>
+            <span class="text-[9px] text-slate-400">REST APIs, SQL & Microservices</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-3 bg-slate-900/50 p-3 rounded-lg border border-slate-700/60">
+        <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">2. Layout, Theme & Geometry Adjustments</label>
+        
+        <div class="grid grid-cols-4 gap-1.5">
+          <button onclick="setTemplate('classic')" id="btn-classic" class="tpl-btn p-1.5 text-[10px] border border-blue-500 bg-blue-600/20 text-blue-300 font-semibold rounded-md">Classic</button>
+          <button onclick="setTemplate('modern')" id="btn-modern" class="tpl-btn p-1.5 text-[10px] border border-slate-700 hover:border-slate-600 text-slate-300 rounded-md">Modern</button>
+          <button onclick="setTemplate('minimal')" id="btn-minimal" class="tpl-btn p-1.5 text-[10px] border border-slate-700 hover:border-slate-600 text-slate-300 rounded-md">Minimal</button>
+          <button onclick="setTemplate('tech')" id="btn-tech" class="tpl-btn p-1.5 text-[10px] border border-slate-700 hover:border-slate-600 text-slate-300 rounded-md">Tech</button>
+        </div>
+
+        <div class="flex items-center gap-3 pt-1">
+          <span class="text-[10px] text-slate-400 font-medium">Accent Color:</span>
+          <div class="flex gap-2">
+            <button onclick="setAccent('#2563eb')" class="w-4 h-4 rounded-full bg-blue-600 border border-white/20"></button>
+            <button onclick="setAccent('#059669')" class="w-4 h-4 rounded-full bg-emerald-600 border border-white/20"></button>
+            <button onclick="setAccent('#7c3aed')" class="w-4 h-4 rounded-full bg-purple-600 border border-white/20"></button>
+            <button onclick="setAccent('#dc2626')" class="w-4 h-4 rounded-full bg-red-600 border border-white/20"></button>
+            <button onclick="setAccent('#1e293b')" class="w-4 h-4 rounded-full bg-slate-800 border border-slate-600"></button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-2">
+          <div>
+            <div class="flex justify-between text-[9px] text-slate-400 mb-1">
+              <span>Font Size:</span>
+              <span id="lblFontSize">12px</span>
+            </div>
+            <input type="range" id="sliderFontSize" min="10" max="15" value="12" class="w-full h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500" oninput="updatePageGeometry()">
+          </div>
+          <div>
+            <div class="flex justify-between text-[9px] text-slate-400 mb-1">
+              <span>Section Spacing:</span>
+              <span id="lblSpacing">16px</span>
+            </div>
+            <input type="range" id="sliderSpacing" min="8" max="24" value="16" class="w-full h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500" oninput="updatePageGeometry()">
+          </div>
+        </div>
+      </div>
+
+      <hr class="border-slate-700/80">
+
+      <form id="resumeForm" oninput="handleFormChange()" class="space-y-4">
+        <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">3. Personal & Professional Details</label>
+
+        <div>
+          <label class="text-[10px] font-semibold text-slate-400">Full Name</label>
+          <input type="text" id="fName" placeholder="e.g. Naina Soni" class="w-full p-2 bg-slate-900 border border-slate-700 rounded-lg text-slate-100 text-xs focus:ring-1 focus:ring-blue-500 outline-none mt-1">
+        </div>
+
+        <div>
+          <label class="text-[10px] font-semibold text-slate-400">Target Role / Job Title</label>
+          <input type="text" id="fRole" placeholder="e.g. Computer Science Engineering Student" class="w-full p-2 bg-slate-900 border border-slate-700 rounded-lg text-slate-100 text-xs focus:ring-1 focus:ring-blue-500 outline-none mt-1">
+        </div>
+
+        <div>
+          <label class="text-[10px] font-semibold text-slate-400">Contact Bar</label>
+          <input type="text" id="fContact" placeholder="email@example.com | +91 9876543210 | GitHub | LinkedIn" class="w-full p-2 bg-slate-900 border border-slate-700 rounded-lg text-slate-100 text-xs focus:ring-1 focus:ring-blue-500 outline-none mt-1">
+        </div>
+
+        <div>
+          <label class="text-[10px] font-semibold text-slate-400">Professional Summary</label>
+          <textarea id="fSummary" rows="3" placeholder="3-4 sentence professional summary..." class="w-full p-2 bg-slate-900 border border-slate-700 rounded-lg text-slate-100 text-xs focus:ring-1 focus:ring-blue-500 outline-none mt-1 leading-relaxed"></textarea>
+        </div>
+
+        <div>
+          <label class="text-[10px] font-semibold text-slate-400">Technical Skills (Comma Separated)</label>
+          <input type="text" id="fSkills" placeholder="JavaScript, React, Node.js, HTML, CSS, SQL..." class="w-full p-2 bg-slate-900 border border-slate-700 rounded-lg text-slate-100 text-xs focus:ring-1 focus:ring-blue-500 outline-none mt-1">
+        </div>
+
+        <div>
+          <div class="flex justify-between items-center mb-2">
+            <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Work Experience</label>
+            <button type="button" onclick="addExpItem()" class="text-[10px] bg-blue-600/20 text-blue-400 hover:bg-blue-600/40 border border-blue-500/30 px-2 py-1 rounded transition">+ Add Experience</button>
+          </div>
+          <div id="expContainer" class="space-y-3"></div>
+        </div>
+
+        <div>
+          <div class="flex justify-between items-center mb-2">
+            <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Key Projects</label>
+            <button type="button" onclick="addProjectItem()" class="text-[10px] bg-blue-600/20 text-blue-400 hover:bg-blue-600/40 border border-blue-500/30 px-2 py-1 rounded transition">+ Add Project</button>
+          </div>
+          <div id="projectsContainer" class="space-y-3"></div>
+        </div>
+
+        <div>
+          <label class="text-[10px] font-semibold text-slate-400">Certifications & Courses (One per line)</label>
+          <textarea id="fCerts" rows="2" placeholder="• AWS Certified Cloud Practitioner - Amazon (2025)&#10;• Full-Stack Web Development Bootcamp - Udemy" class="w-full p-2 bg-slate-900 border border-slate-700 rounded-lg text-slate-100 text-xs focus:ring-1 focus:ring-blue-500 outline-none mt-1 leading-relaxed"></textarea>
+        </div>
+
+        <div>
+          <label class="text-[10px] font-semibold text-slate-400">Education Details</label>
+          <input type="text" id="fEdu" placeholder="Degree, Institution, Graduation Year" class="w-full p-2 bg-slate-900 border border-slate-700 rounded-lg text-slate-100 text-xs focus:ring-1 focus:ring-blue-500 outline-none mt-1">
+        </div>
+      </form>
+
+    </div>
+
+    <div class="lg:col-span-7 flex justify-center">
+      <div id="resumeSheet" class="resume-paper tpl-classic bg-white p-10 md:p-14 rounded-xl border border-slate-300 w-full max-w-[800px]">
+        
+        <div class="res-header">
+          <h2 id="pvName" class="res-title">YOUR NAME</h2>
+          <p id="pvRole" class="res-role">Target Job Title</p>
+          <p id="pvContact" class="res-contact">email@example.com | Phone | Location | Links</p>
+        </div>
+
+        <div id="pvSecSummary" class="res-sec-block">
+          <div class="res-section-title">Professional Summary</div>
+          <p id="pvSummary" class="res-body-text leading-relaxed text-slate-700">Select a preset above or start typing on the left...</p>
+        </div>
+
+        <div id="pvSecSkills" class="res-sec-block">
+          <div class="res-section-title">Technical Skills</div>
+          <p id="pvSkills" class="res-body-text text-slate-700 leading-normal">Your technical skills will display here...</p>
+        </div>
+
+        <div id="pvSecExp" class="res-sec-block">
+          <div class="res-section-title">Work Experience</div>
+          <div id="pvExp" class="space-y-2.5"></div>
+        </div>
+
+        <div id="pvSecProjects" class="res-sec-block">
+          <div class="res-section-title">Key Projects</div>
+          <div id="pvProjects" class="space-y-2.5"></div>
+        </div>
+
+        <div id="pvSecCerts" class="res-sec-block">
+          <div class="res-section-title">Certifications & Training</div>
+          <ul id="pvCerts" class="list-disc list-outside ml-4 res-body-text text-slate-700 space-y-1"></ul>
+        </div>
+
+        <div id="pvSecEdu" class="res-sec-block">
+          <div class="res-section-title">Education</div>
+          <p id="pvEdu" class="res-body-text text-slate-700">Education details will render here...</p>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+ <script src="script.js"></script>
+</body>
+</html>

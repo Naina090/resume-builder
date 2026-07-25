@@ -1,0 +1,52 @@
+:root {
+      --accent-color: #5886e9;
+      --base-font-size: 12px;
+      --section-spacing: 16px;
+    }
+
+    .resume-paper {
+      min-height: 1000px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+      transition: all 0.2s ease-in-out;
+    }
+
+    .res-body-text { font-size: var(--base-font-size); }
+    .res-sec-block { margin-top: var(--section-spacing); }
+
+    /* TEMPLATE 1: CLASSIC ATS */
+    .tpl-classic { font-family: 'Georgia', serif; color: #1e293b; }
+    .tpl-classic .res-header { text-align: center; border-bottom: 2px solid #334155; padding-bottom: 12px; }
+    .tpl-classic .res-title { font-size: 24px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; color: #0f172a; }
+    .tpl-classic .res-role { font-size: 13px; font-weight: 600; color: var(--accent-color); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .tpl-classic .res-contact { font-size: 11px; color: #475569; margin-top: 6px; }
+    .tpl-classic .res-section-title { font-weight: bold; text-transform: uppercase; border-bottom: 1px solid #cbd5e1; font-size: 12px; margin-bottom: 8px; color: #0f172a; padding-bottom: 2px; }
+
+    /* TEMPLATE 2: MODERN ACCENT */
+    .tpl-modern { font-family: 'Inter', system-ui, -apple-system, sans-serif; color: #1e293b; }
+    .tpl-modern .res-header { border-left: 5px solid var(--accent-color); padding-left: 16px; text-align: left; }
+    .tpl-modern .res-title { font-size: 26px; font-weight: 800; text-transform: uppercase; color: #0f172a; letter-spacing: -0.5px; }
+    .tpl-modern .res-role { font-size: 14px; font-weight: 700; color: var(--accent-color); margin-top: 2px; }
+    .tpl-modern .res-contact { font-size: 11px; color: #64748b; margin-top: 6px; font-weight: 500; }
+    .tpl-modern .res-section-title { font-weight: 800; color: var(--accent-color); font-size: 12px; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
+
+    /* TEMPLATE 3: EXECUTIVE MINIMAL */
+    .tpl-minimal { font-family: system-ui, -apple-system, sans-serif; color: #0f172a; }
+    .tpl-minimal .res-header { text-align: left; border-bottom: 1px solid #e2e8f0; padding-bottom: 14px; }
+    .tpl-minimal .res-title { font-size: 24px; font-weight: 700; color: #0f172a; }
+    .tpl-minimal .res-role { font-size: 13px; font-weight: 600; color: var(--accent-color); margin-top: 1px; }
+    .tpl-minimal .res-contact { font-size: 11px; color: #64748b; margin-top: 4px; }
+    .tpl-minimal .res-section-title { font-weight: 700; color: #0f172a; font-size: 11px; margin-bottom: 6px; letter-spacing: 0.12em; text-transform: uppercase; background: #f8fafc; padding: 3px 6px; border-left: 3px solid var(--accent-color); }
+
+    /* TEMPLATE 4: TECH COMPACT */
+    .tpl-tech { font-family: 'Consolas', 'Courier New', monospace; color: #0f172a; }
+    .tpl-tech .res-header { text-align: center; border: 1px solid #cbd5e1; padding: 12px; background: #fafafa; }
+    .tpl-tech .res-title { font-size: 22px; font-weight: bold; color: #0f172a; }
+    .tpl-tech .res-role { font-size: 12px; font-weight: bold; color: var(--accent-color); margin-top: 3px; }
+    .tpl-tech .res-contact { font-size: 10px; color: #475569; margin-top: 4px; }
+    .tpl-tech .res-section-title { font-weight: bold; font-size: 11px; margin-bottom: 6px; text-transform: uppercase; border-bottom: 2px dashed var(--accent-color); padding-bottom: 2px; }
+
+    @media print {
+      body { background: white; padding: 0; }
+      .print\:hidden { display: none !important; }
+      .resume-paper { border: none !important; box-shadow: none !important; padding: 0 !important; width: 100% !important; }
+    }
